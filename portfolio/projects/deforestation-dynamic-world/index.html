@@ -28,52 +28,86 @@
 <main class="container">
   <section>
     <h2>Monitoring Deforestation in Southern South Sudan with Dynamic World</h2>
-    <p class="subtitle">Google Earth Engine (JavaScript) · Dynamic World, JRC Forest Cover 2020, Sentinel-2 · baseline 2020 vs 2023</p>
+    <p class="subtitle">Google Earth Engine · Dynamic World, JRC Forest Cover 2020, Sentinel-2 with Cloud Score+ · baseline 2020 vs 2023</p>
 
     <div class="key-results">
-      <strong>Highlights</strong>
+      <strong>Key results</strong>
       <ul>
-        <li>Forest loss between 2020 and 2023 detected from the Dynamic World <strong>'trees' probability</strong> band at 10 m.</li>
-        <li>The forest threshold is <strong>calibrated for the region</strong> against the EC JRC Forest Cover 2020 baseline, instead of using a global default.</li>
-        <li>Loss is reported only inside the JRC 2020 forest baseline, which matches the 2020 cut-off used by the EU Deforestation Regulation (EUDR).</li>
+        <li>About <strong>1,140 km²</strong> of tree-cover loss between 2020 and 2023 inside the JRC 2020 forest baseline, about 1.6% of the region's 73,200 km² of baseline forest.</li>
+        <li>Calibrating against JRC set the Dynamic World forest threshold at <strong>0.40</strong>. A common default of 0.30 would overstate forest area by about 40%.</li>
+        <li>The loss has two different drivers: <strong>clearing for cultivation and settlement</strong> in the south-east, and <strong>flood-related tree loss</strong> in the White Nile floodplains after the extreme 2020–2022 floods.</li>
       </ul>
     </div>
 
     <p><strong>Overview</strong><br>
       Ground-based forest monitoring in South Sudan is very limited, so this project uses Google's near-real-time
-      <strong>Dynamic World</strong> land-cover product to map where forest was lost between a 2020 baseline
-      and 2023. The workflow adapts the Spatial Thoughts "Monitoring Deforestation using Dynamic World" method
-      to South Sudan.</p>
+      <strong>Dynamic World</strong> land-cover product to map where tree cover was lost between a 2020 baseline
+      and 2023. The 2020 baseline matches the cut-off date of the EU Deforestation Regulation (EUDR). The
+      workflow adapts the Spatial Thoughts "Monitoring Deforestation using Dynamic World" method to South Sudan.</p>
 
     <p><strong>Study Area</strong><br>
-      A rectangle of about 190,000 km² covering the Equatoria region of southern South Sudan
-      (about 30.2–34.9°E, 3.9–7.1°N).</p>
+      A rectangle of about 189,000 km² covering the Equatoria region of southern South Sudan
+      (about 30.2–34.9°E, 3.9–7.1°N), from the forested south-west through the White Nile floodplain to the
+      drier south-east.</p>
 
     <p><strong>Data &amp; Methods</strong></p>
     <ul>
       <li><strong>Dynamic World V1:</strong> the 'trees' probability band, averaged over each year to make 2020 and 2023 composites.</li>
-      <li><strong>Threshold calibration:</strong> forest area is computed for 'trees' thresholds from 0.15 to 0.55 (step 0.05) and compared with the <strong>JRC Global Forest Cover 2020</strong> map. The threshold whose area best matches JRC is chosen; 0.30 was used here. A chart of forest area against threshold supports the choice.</li>
-      <li><strong>Change detection:</strong> pixels that were forest in 2020 and not forest in 2023. Only pixels where tree probability dropped by more than 0.2 are kept, which filters out noise.</li>
-      <li><strong>Baseline mask:</strong> loss is limited to areas classed as forest in the JRC 2020 baseline, so it represents deforestation since 2020.</li>
+      <li><strong>Threshold calibration:</strong> forest area computed for 'trees' thresholds from 0.15 to 0.55 (step 0.05) and compared with the <strong>JRC Global Forest Cover 2020</strong> map. The closest match was chosen.</li>
+      <li><strong>Change detection:</strong> pixels that were forest in 2020 and not forest in 2023, kept only where tree probability dropped by more than 0.2 (noise filter).</li>
+      <li><strong>Baseline mask:</strong> loss limited to areas classed as forest in the JRC 2020 baseline.</li>
       <li><strong>Verification:</strong> before and after Sentinel-2 SR composites, cloud-masked with <strong>Cloud Score+</strong> (cs ≥ 0.5), for visual checks of the detected loss.</li>
+      <li>Region-wide areas were computed in Earth Engine at 100 m. The overview map summarises loss as a percentage of each 2 km cell.</li>
     </ul>
     <figure>
       <img src="img/workflow.svg" alt="Workflow diagram: Dynamic World composites, threshold calibration against JRC, change detection and forest-loss map">
       <figcaption>Workflow of the deforestation monitoring model.</figcaption>
     </figure>
 
-    <p><strong>Outputs</strong><br>
-      The script produces a forest-area calibration chart and map layers in the Earth Engine Code Editor:
-      Sentinel-2 before and after composites, JRC forest cover 2020, all significant forest loss, and forest
-      loss within the JRC baseline. Swapping the region and years in the script reproduces the analysis
-      anywhere.</p>
+    <p><strong>Results</strong><br>
+      <em>Threshold calibration.</em> JRC maps 73,185 km² of forest in the region. Dynamic World forest area falls
+      steadily as the threshold rises. 0.40 gives the closest match (66,593 km²), whereas 0.30 gives 102,083 km²,
+      about 40% too much. With 0.40, significant tree-cover loss totals 2,219 km², of which <strong>1,139 km²</strong>
+      lies inside the JRC forest baseline. For comparison, a 0.30 threshold gives 932 km² inside the baseline.</p>
+    <figure class="narrow">
+      <img src="img/threshold_calibration.png" alt="Forest area versus Dynamic World trees threshold, compared with the JRC 2020 baseline">
+      <figcaption>Calibrating the Dynamic World 'trees' threshold against the JRC 2020 forest area.</figcaption>
+    </figure>
+
+    <p><em>Where the loss is.</em> Loss clusters in three areas: along the White Nile floodplain (around
+      31–31.5°E, 6–7°N), in the north-east near 33.5°E, 6.8°N, and across the south-east between
+      33°E and 34.8°E. The large forest blocks in the south-west show only scattered loss.</p>
+    <figure>
+      <img src="img/overview_loss.png" alt="Map of forest loss density within the JRC forest baseline, southern South Sudan">
+      <figcaption>Forest loss 2020–2023 within the JRC 2020 forest baseline, as a percentage of each 2 km cell (green: JRC forest cover).</figcaption>
+    </figure>
+
+    <p><em>What drives it.</em> Checking the detections against Sentinel-2 images shows two different processes.
+      In the south-east, loss appears as round clearings spreading into the woodland, typical of shifting
+      cultivation and settlement expansion. This is deforestation in the land-use sense.</p>
+    <figure>
+      <img src="img/zoom_southeast.jpg" alt="Sentinel-2 2020, 2023 and detected loss in the south-east cluster">
+      <figcaption>South-east cluster (about 33.45°E, 4.9°N): clearings spreading into woodland.</figcaption>
+    </figure>
+    <p>In the floodplains, the densest loss cells sit where dense woody vegetation in 2020 was replaced by water
+      and grassland in 2023. This matches the record floods of 2020–2022 in the Sudd region rather than
+      clearing. These detections are tree-cover loss caused by flooding, and an operational deforestation
+      product should separate them out, for example with a flood or water mask.</p>
+    <figure>
+      <img src="img/zoom_floodplain.jpg" alt="Sentinel-2 2020, 2023 and detected loss in a floodplain hotspot">
+      <figcaption>Floodplain hotspot (about 33.6°E, 7.1°N): tree loss where flooding expanded water and grassland.</figcaption>
+    </figure>
 
     <p><strong>Conclusion</strong><br>
       Calibrating Dynamic World against an independent forest baseline gives a simple, transparent and
-      repeatable deforestation monitor for data-scarce regions. It suits forest-loss screening, supply-chain
-      due diligence and carbon-project monitoring.</p>
+      repeatable deforestation monitor for data-scarce regions. It also shows why calibration matters: the
+      default threshold would have misstated forest area by about 40%. Visual checks are essential too: in a
+      flood-prone landscape like South Sudan, part of the detected loss comes from flooding rather than clearing.
+      Adding a flood mask and validation points is the natural next step for supply-chain due diligence or
+      carbon-project monitoring.</p>
 
-    <p class="subtitle">Method adapted from the Spatial Thoughts tutorial "Monitoring Deforestation using Dynamic World".</p>
+    <p class="subtitle">Method adapted from the Spatial Thoughts tutorial "Monitoring Deforestation using Dynamic World".
+      Results computed in Google Earth Engine; the JRC GFC2020 V1 layer used here has since been superseded by V4.</p>
 
     <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
   </section>
