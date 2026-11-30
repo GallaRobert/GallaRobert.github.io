@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Robert Galla – Geospatial Portfolio</title>
-  <meta name="description" content="Robert Galla – satellite data analysis engineer. SAR, machine learning and flood hydrology of the Sudd wetland, South Sudan.">
+  <meta name="description" content="Robert Galla – hydrologist and geospatial analyst. SAR, machine learning and flood hydrology of the Sudd wetland, South Sudan.">
   <link rel="stylesheet" href="portfoliostyle.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
 <header>
   <div class="header-inner">
     <h1><a href="#about">Robert Galla</a>
-      <span class="tagline">Satellite Data Analysis Engineer · SAR · Machine Learning · Flood Hydrology</span></h1>
+      <span class="tagline">Hydrologist and Geospatial Analyst</span></h1>
     <nav>
       <ul>
         <li><a href="#about">About Me</a></li>
@@ -39,8 +39,8 @@
     </div>
     <h2>About Me</h2>
     <img src="assets/images/profile.png" alt="Portrait of Robert Galla" class="profile-pic">
-    <p class="greeting">Hello! I'm Robert Galla, a remote sensing engineer and hydrologist.</p>
-    <p>I am a PhD candidate in Environmental and Social System Science (Engineering) at the
+    <p class="greeting">Hello! I'm Robert Galla.</p>
+    <p>I am a hydrologist and geospatial analyst, and a PhD candidate in Environmental and Social System Science (Engineering) at the
       <strong>University of Yamanashi, Japan</strong> (expected March 2027). My research studies flood
       dynamics and hydrological connectivity of the <strong>Sudd wetland</strong> in South Sudan, one of
       the largest tropical wetlands in the world, using satellite radar altimetry, GNSS-reflectometry
@@ -59,44 +59,61 @@
   <!-- ================= PROJECTS ================= -->
   <section id="projects">
     <h2>Projects</h2>
-    <p>These projects come from my doctoral research on the Sudd wetland. Each one is a chapter of
-      the dissertation, and several are published or in preparation.</p>
+    <p>These projects come from my doctoral research on flooding in the Sudd wetland, and from
+      collaborative research on satellite surface-water detection in rice paddies.</p>
     <div class="projects-grid">
 
-      <a class="project-item" href="projects/flood-risk-mitigation/index.html">
-        <img src="projects/flood-risk-mitigation/img/risk_surface.jpg" alt="Sudd flood-risk surface map">
-        <h3>Flood Risk Assessment &amp; Mitigation</h3>
-        <p>Composite hazard–exposure–vulnerability flood-risk index, XGBoost susceptibility (ROC-AUC 0.905) and hotspot-based priority actions.</p>
-        <span class="tag">Dissertation Ch. 6–7</span>
-      </a>
+      <div class="project-item">
+        <a class="card-link" href="projects/flood-risk-mitigation/index.html">
+          <img src="projects/flood-risk-mitigation/img/risk_surface.jpg" alt="Sudd flood-risk surface map">
+          <h3>Flood Risk Assessment &amp; Mitigation</h3>
+          <p>Composite hazard–exposure–vulnerability flood-risk index, XGBoost susceptibility (ROC-AUC 0.905) and hotspot-based priority actions.</p>
+        </a>
+      </div>
 
-      <a class="project-item" href="projects/flood-propagation/index.html">
-        <img src="projects/flood-propagation/img/s1_inundation_2024.jpg" alt="Sentinel-1 inundation extent, Sudd 2024">
-        <h3>Flood Propagation: Lake Victoria → Sudd</h3>
-        <p>Satellite altimetry and CYGNSS show flood waves reaching the Nile 106–134 days after Lake Victoria rises.</p>
-        <span class="tag">Dissertation Ch. 4 · Water (2026)</span>
-      </a>
+      <div class="project-item">
+        <a class="card-link" href="projects/flood-propagation/index.html">
+          <img src="projects/flood-propagation/img/s1_inundation_2024.jpg" alt="Sentinel-1 inundation extent, Sudd 2024">
+          <h3>Flood Propagation: Lake Victoria → Sudd</h3>
+          <p>Satellite altimetry and CYGNSS show flood waves reaching the Nile 106–134 days after Lake Victoria rises.</p>
+        </a>
+        <p class="paper-link"><em>Water</em> (2026) · <a href="https://doi.org/10.3390/w18121477" target="_blank" rel="noopener">doi:10.3390/w18121477</a></p>
+      </div>
 
-      <a class="project-item" href="projects/discharge-forecasting/index.html">
-        <img src="projects/discharge-forecasting/img/enhanced_forecast.jpg" alt="LSTM-Attention discharge forecast vs observed">
-        <h3>Deep-Learning Discharge Forecasting</h3>
-        <p>An LSTM–Attention model at Mangalla. Adding the Lake Victoria propagation signal raised test NSE from 0.39 to 0.70.</p>
-        <span class="tag">Dissertation Ch. 5</span>
-      </a>
+      <div class="project-item">
+        <a class="card-link" href="projects/surface-water-rice-paddies/index.html">
+          <img src="projects/surface-water-rice-paddies/img/card.jpg" alt="Surface water detected in rice paddies: satellite-only vs integrated framework">
+          <h3>Surface Water Detection Under Rice Canopies</h3>
+          <p>Adding climate and terrain data to Landsat/Sentinel-2 imagery improved water detection in vegetated paddies by 20% (producer's accuracy) and 35% (user's accuracy).</p>
+        </a>
+        <p class="paper-link"><em>IEEE JSTARS</em> (2026) · <a href="https://doi.org/10.1109/JSTARS.2026.3699594" target="_blank" rel="noopener">doi:10.1109/JSTARS.2026.3699594</a></p>
+      </div>
 
-      <a class="project-item" href="projects/hydroclimatic-trends/index.html">
-        <img src="projects/hydroclimatic-trends/img/ita_slope_jonglei.jpg" alt="Spatial ITA slope maps, Jonglei State">
-        <h3>Hydroclimatic Trend Analysis</h3>
-        <p>Innovative Trend Analysis of 40+ years of CHIRPS rainfall, river flow and lake levels. Rising lake levels, not local rain, drive the floods.</p>
-        <span class="tag">Dissertation Ch. 3 · Water (2025)</span>
-      </a>
+      <div class="project-item">
+        <a class="card-link" href="projects/discharge-forecasting/index.html">
+          <img src="projects/discharge-forecasting/img/enhanced_forecast.jpg" alt="LSTM-Attention discharge forecast vs observed">
+          <h3>Deep-Learning Discharge Forecasting</h3>
+          <p>An LSTM–Attention model at Mangalla. Adding the Lake Victoria propagation signal raised test NSE from 0.39 to 0.70.</p>
+        </a>
+      </div>
 
-      <a class="project-item" href="projects/jonglei-canal/index.html">
-        <img src="projects/jonglei-canal/img/max_extent_2020.jpg" alt="Maximum Sudd water surface, October 2020">
-        <h3>Jonglei Canal Impact on the Sudd</h3>
-        <p>MODIS mNDWI time series (2008–2021) of the Sudd water surface and the area and evaporation losses that the canal diversion would cause.</p>
-        <span class="tag">Dissertation Ch. 6.1 · Journal of JSCE (2024)</span>
-      </a>
+      <div class="project-item">
+        <a class="card-link" href="projects/hydroclimatic-trends/index.html">
+          <img src="projects/hydroclimatic-trends/img/ita_slope_jonglei.jpg" alt="Spatial ITA slope maps, Jonglei State">
+          <h3>Hydroclimatic Trend Analysis</h3>
+          <p>Innovative Trend Analysis of 40+ years of CHIRPS rainfall, river flow and lake levels. Rising lake levels, not local rain, drive the floods.</p>
+        </a>
+        <p class="paper-link"><em>Water</em> (2025) · <a href="https://doi.org/10.3390/w17131961" target="_blank" rel="noopener">doi:10.3390/w17131961</a></p>
+      </div>
+
+      <div class="project-item">
+        <a class="card-link" href="projects/jonglei-canal/index.html">
+          <img src="projects/jonglei-canal/img/max_extent_2020.jpg" alt="Maximum Sudd water surface, October 2020">
+          <h3>Jonglei Canal Impact on the Sudd</h3>
+          <p>MODIS mNDWI time series (2008–2021) of the Sudd water surface and the area and evaporation losses that the canal diversion would cause.</p>
+        </a>
+        <p class="paper-link"><em>Journal of JSCE</em> (2024) · <a href="https://doi.org/10.2208/journalofjsce.24-27009" target="_blank" rel="noopener">doi:10.2208/journalofjsce.24-27009</a></p>
+      </div>
 
     </div>
   </section>

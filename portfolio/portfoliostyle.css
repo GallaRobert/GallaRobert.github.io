@@ -173,7 +173,16 @@ li { margin-bottom: 6px; line-height: 1.5; }
 }
 .project-item h3 { color: var(--accent); margin: 12px 0 4px; }
 .project-item p { margin: 0; font-size: 0.95rem; }
-.project-item .tag { margin-top: 8px; font-size: 0.8rem; color: var(--muted); font-style: italic; }
+.project-item .card-link { color: var(--text); flex: 1; }
+.project-item .card-link:hover { text-decoration: none; }
+.project-item .paper-link {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--section-bg);
+  font-size: 0.85rem;
+  color: var(--muted);
+  word-break: break-word;
+}
 
 /* ---------- Experience / Education ---------- */
 .entry { margin-bottom: 18px; }

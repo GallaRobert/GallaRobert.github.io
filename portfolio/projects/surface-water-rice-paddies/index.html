@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surface Water Detection Under Rice Canopies – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Climate and Topographic Integration With Satellite Imagery for Surface Water Detection Under Agricultural Vegetation</h2>
+    <p class="subtitle">Declaro, A., Xiao, J., <strong>Galla, R.</strong> &amp; Kanae, S. · Published in <em>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</em> 19, 20332–20349 (2026) ·
+      <a href="https://doi.org/10.1109/JSTARS.2026.3699594" target="_blank" rel="noopener">doi:10.1109/JSTARS.2026.3699594</a></p>
+
+    <div class="key-results">
+      <strong>Key results</strong>
+      <ul>
+        <li>Adding climate and terrain data to optical imagery raised producer's accuracy for surface-water presence by <strong>20%</strong> and user's accuracy by <strong>35%</strong>, compared with satellite-only models.</li>
+        <li>Satellite-only accuracy fell as rice canopies grew denser. At EVI &gt; 0.5 the integrated framework detected <strong>nearly twice as many flooding events</strong>, and the accuracy gap widened from 30% to nearly 50%.</li>
+        <li>The best setup used a 120-hour climate lead time, a 48-hour soil-moisture lag and the top 15 predictors (overall accuracy 0.82).</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Knowing when paddy fields hold standing water matters for irrigation scheduling and for estimating
+      methane emissions under alternate wetting and drying (AWD). Optical satellites see open water well, but
+      once the rice canopy closes, the water underneath is hidden and satellite-only maps undercount it. This
+      study tested whether climate and topographic information can fill that gap.</p>
+
+    <p><strong>Study Area</strong><br>
+      The study took place in Pangasinan Province, Philippines, a major lowland rice-producing region
+      irrigated mainly from the San Roque reservoir. There, 100 in-situ water-level sensors recorded paddy
+      water levels every 15 minutes through the 2024–2025 dry-season crop. Surface water was labelled present
+      when the level was above the soil surface.</p>
+    <figure>
+      <img src="img/study_area.jpg" alt="Elevation, slope and land-cover maps of Pangasinan with the sensor area">
+      <figcaption>(a) Elevation of Pangasinan, (b) sensor installation area, (c) slope, (d) land cover (Dynamic World), (e) how surface-water presence is defined from water levels.</figcaption>
+    </figure>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Satellite:</strong> Harmonized Landsat/Sentinel-2 (30 m) bands and indices: NIR, SWIR1/2, NDFI, VAWI<sub>log</sub>, MNDWI, LSWI and EVI.</li>
+      <li><strong>Climate:</strong> ERA5-Land and ERA5 precipitation, air temperature, relative humidity, wind, net solar radiation, cloud cover and lagged soil moisture, aggregated over lead times from 6 to 120 hours.</li>
+      <li><strong>Topography:</strong> SRTM elevation and slope.</li>
+      <li><strong>Model:</strong> XGBoost, chosen after comparing 15 classifiers. Tuned with Optuna on an 80% stratified split with 10-fold cross-validation, and evaluated on a 20% held-out set. Four scenarios added the feature groups step by step, followed by feature-importance ranking and dimensionality reduction.</li>
+    </ul>
+    <figure>
+      <img src="img/workflow.jpg" alt="Workflow for training data preparation and XGBoost analysis">
+      <figcaption>Workflow: satellite, climate, topography and label data preparation, then the XGBoost feature-importance analysis.</figcaption>
+    </figure>
+
+    <p><strong>Results</strong><br>
+      The satellite-only model found surface water only 49% of the time. Climate data gave the largest single
+      improvement, and combining climate with topography gave the best results in both classes. The most
+      important predictors were VAWI<sub>log</sub>, SWIR1, relative humidity, SWIR2 and elevation. Mapped
+      across a full cropping season, the integrated framework kept detecting water under the canopy during
+      tillering, when the satellite-only maps lost it.</p>
+    <figure>
+      <img src="img/results_evi.jpg" alt="Detection performance vs vegetation density and accuracy gains">
+      <figcaption>Left: detection of surface water as vegetation density (EVI) increases. Right: gains in producer's and user's accuracy from adding climate and topography.</figcaption>
+    </figure>
+    <figure class="narrow">
+      <img src="img/maps_season.jpg" alt="EVI and surface water maps from December 2024 to March 2025">
+      <figcaption>EVI and surface-water maps (satellite only vs satellite + climate + topography), December 2024 – March 2025.</figcaption>
+    </figure>
+
+    <p><strong>Conclusion</strong><br>
+      Combining Earth observation with climate and terrain data gives a reliable, scalable way to monitor
+      paddy water under dense vegetation. It supports irrigation scheduling and better estimates of irrigation
+      impacts such as greenhouse-gas emissions. Next steps are validation in other regions and operational
+      deployment.</p>
+
+    <p class="subtitle">Figures reproduced from Declaro et al. (2026), published under a
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> licence.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>
