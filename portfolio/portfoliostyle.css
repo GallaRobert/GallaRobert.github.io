@@ -173,6 +173,7 @@ li { margin-bottom: 6px; line-height: 1.5; }
 }
 .project-item h3 { color: var(--accent); margin: 12px 0 4px; }
 .project-item p { margin: 0; font-size: 0.95rem; }
+.project-item img.chart-thumb { object-fit: contain; }
 .project-item .card-link { color: var(--text); flex: 1; }
 .project-item .card-link:hover { text-decoration: none; }
 .project-item .paper-link {

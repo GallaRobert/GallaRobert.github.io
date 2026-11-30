@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWD Irrigation Monitoring with Sentinel-1 – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Water Regime Model: Monitoring Alternate Wetting and Drying (AWD) with Sentinel-1</h2>
+    <p class="subtitle">Implemented at Creattura Co., Ltd., Tokyo · Google Earth Engine (Python API, geemap) ·
+      Code: <a href="https://github.com/GallaRobert/Water-Regime" target="_blank" rel="noopener">github.com/GallaRobert/Water-Regime</a></p>
+
+    <div class="key-results">
+      <strong>Highlights</strong>
+      <ul>
+        <li>A Sentinel-1 radar <strong>Wetness Index (WI)</strong> time series tracks wetting and drying cycles in rice fields across a whole province, without field surveys.</li>
+        <li>Crop areas are classified as <strong>Drying, Stable or Wetting</strong> from the mean change in WI between 7-day composites.</li>
+        <li>In the analysed season, 52.2% of the crop area was drying, 29.8% wetting and 18.0% stable.</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      The water regime is the pattern of flooding over time: how long and when fields hold water from
+      irrigation, overland flow or rain. <strong>Alternate wetting and drying (AWD)</strong> is an irrigation
+      method in which water is applied a few days after the ponded water disappears. It saves water and
+      reduces methane emissions from rice, which matters for carbon-credit methodologies. AWD adoption is
+      usually checked with small sample surveys, expert interviews or household surveys, which are slow,
+      costly and subjective. This model uses Sentinel-1 radar to detect wetting and drying cycles at scale.</p>
+
+    <p><strong>Study Area</strong><br>
+      Pangasinan Province, Philippines (FAO GAUL level-2 boundary), a major lowland rice-producing region.</p>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Sentinel-1 GRD</strong> (IW mode, VV polarisation) from a single relative orbit (32), so that viewing geometry stays consistent.</li>
+      <li>Images aggregated into <strong>7-day composites</strong>, with empty periods removed.</li>
+      <li>Backscatter converted from σ⁰ to β⁰ using the incidence angle (β⁰ = σ⁰ / cos θ), then calibrated and median-smoothed.</li>
+      <li><strong>Wetness Index:</strong> WI = (VV − min) / (max − min), normalised over the period. Changes in WI between consecutive composites indicate wetting (positive) or drying (negative).</li>
+      <li><strong>Dynamic World</strong> land cover used to mask crops and flooded vegetation, so only cropland is analysed.</li>
+      <li><strong>Classification</strong> of mean WI change per pixel: below −0.05 = Drying, −0.05 to 0.05 = Stable, above 0.05 = Wetting. A smoothed WI-change heat map was also produced.</li>
+      <li>Area per class computed in km² from pixel areas and summarised in charts.</li>
+    </ul>
+
+    <p><strong>Results</strong><br>
+      The model produced province-wide maps of mean WI change and of the three classes for crop areas.
+      It also reports the area in each class, which gives a quick indicator of where fields are being
+      drained and re-flooded, as expected under AWD.</p>
+    <figure class="narrow">
+      <img src="img/wi_change_pie.png" alt="Share of crop area classed as drying, wetting and stable">
+      <figcaption>Share of crop area by WI-change class: Drying 52.2%, Wetting 29.8%, Stable 18.0%.</figcaption>
+    </figure>
+
+    <p><strong>Conclusion</strong><br>
+      Sentinel-1 radar works regardless of cloud cover, which makes it well suited to monitoring irrigation
+      practices across large rice areas. The Wetness Index approach offers a scalable, objective alternative to
+      surveys for assessing AWD adoption, and supports water-management and carbon-project reporting.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>

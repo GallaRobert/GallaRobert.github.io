@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rice Identification with Sentinel-1/2 and Random Forest – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Rice Identification Model: Mapping Paddy Rice with Sentinel-1/2 and Random Forest</h2>
+    <p class="subtitle">Implemented at Creattura Co., Ltd., Tokyo · Google Earth Engine (Python API, geemap) ·
+      Code: <a href="https://github.com/GallaRobert/Rice-Identification" target="_blank" rel="noopener">github.com/GallaRobert/Rice-Identification</a></p>
+
+    <div class="key-results">
+      <strong>Highlights</strong>
+      <ul>
+        <li>A 10 m Sentinel-1 + Sentinel-2 composite separates rice from non-rice areas within paddy landscapes.</li>
+        <li>A random forest classifier tuned in Earth Engine reached about <strong>93% validation accuracy</strong>, with the best runs at roughly 0.935.</li>
+        <li>Elevation and the radar bands (VH, VV) were the most important predictors.</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Knowing where paddy rice is grown is essential for estimating food security at regional and national
+      levels, and it is the first step for water-regime and emissions monitoring in rice fields (see the
+      <a href="../awd-monitoring/index.html">AWD monitoring project</a>). This model identifies rice and
+      non-rice areas within paddy fields in Pangasinan, Philippines.</p>
+
+    <p><strong>Study Area</strong><br>
+      Pangasinan Province, Philippines. The model uses a dry-season 2023 composite image.</p>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Composite image (10 m):</strong> Sentinel-2 bands B1–B12, Sentinel-1 VV and VH backscatter, spectral indices (NDVI, MNDWI, NDBI, BSI) and terrain (elevation, slope). It was built in Earth Engine and exported as an asset.</li>
+      <li><strong>Ground control points</strong> for rice and non-rice, also exported as an asset, split randomly into 70% training and 30% validation.</li>
+      <li>Pixel values normalised to 0–1 with min–max scaling.</li>
+      <li><strong>Random forest</strong> (<code>smileRandomForest</code>) classifier, with feature importance from <code>.explain()</code> converted to relative importance.</li>
+      <li><strong>Hyperparameter tuning:</strong> number of trees from 10 to 150 (step 10), then numTrees and bagFraction (0.1–0.9) together using nested <code>map()</code> calls. Candidates were scored by classifying the validation table rather than the full image, and the best combination was used for the final classification.</li>
+      <li>Accuracy assessed with a confusion matrix on the validation points. Because the final classification is computationally heavy, it is exported to an asset rather than displayed directly.</li>
+    </ul>
+    <figure>
+      <img src="img/feature_importance.png" alt="Random forest feature importance">
+      <figcaption>Relative feature importance. Elevation, VH and VV contribute most.</figcaption>
+    </figure>
+
+    <p><strong>Results</strong><br>
+      Validation accuracy stayed between about 0.92 and 0.935 across the tested forest sizes. It rose quickly
+      from 10 to 20 trees and levelled off from about 60 trees, so a moderate forest is enough. Combining
+      optical bands, radar backscatter and terrain gave a robust rice map for the dry season.</p>
+    <figure>
+      <img src="img/tuning_numtrees.png" alt="Validation accuracy versus number of trees">
+      <figcaption>Hyperparameter tuning: validation accuracy against the number of trees.</figcaption>
+    </figure>
+
+    <p><strong>Conclusion</strong><br>
+      Radar and optical data together, with a tuned random forest in Earth Engine, give an accurate and
+      repeatable way to map paddy rice. The rice mask feeds directly into irrigation and AWD monitoring.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>
