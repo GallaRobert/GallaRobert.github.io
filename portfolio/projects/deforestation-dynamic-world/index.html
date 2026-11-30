@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Deforestation with Dynamic World – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Monitoring Deforestation in Southern South Sudan with Dynamic World</h2>
+    <p class="subtitle">Google Earth Engine (JavaScript) · Dynamic World, JRC Forest Cover 2020, Sentinel-2 · baseline 2020 vs 2023</p>
+
+    <div class="key-results">
+      <strong>Highlights</strong>
+      <ul>
+        <li>Forest loss between 2020 and 2023 detected from the Dynamic World <strong>'trees' probability</strong> band at 10 m.</li>
+        <li>The forest threshold is <strong>calibrated for the region</strong> against the EC JRC Forest Cover 2020 baseline, instead of using a global default.</li>
+        <li>Loss is reported only inside the JRC 2020 forest baseline, which matches the 2020 cut-off used by the EU Deforestation Regulation (EUDR).</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Ground-based forest monitoring in South Sudan is very limited, so this project uses Google's near-real-time
+      <strong>Dynamic World</strong> land-cover product to map where forest was lost between a 2020 baseline
+      and 2023. The workflow adapts the Spatial Thoughts "Monitoring Deforestation using Dynamic World" method
+      to South Sudan.</p>
+
+    <p><strong>Study Area</strong><br>
+      A rectangle of about 190,000 km² covering the Equatoria region of southern South Sudan
+      (about 30.2–34.9°E, 3.9–7.1°N).</p>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Dynamic World V1:</strong> the 'trees' probability band, averaged over each year to make 2020 and 2023 composites.</li>
+      <li><strong>Threshold calibration:</strong> forest area is computed for 'trees' thresholds from 0.15 to 0.55 (step 0.05) and compared with the <strong>JRC Global Forest Cover 2020</strong> map. The threshold whose area best matches JRC is chosen; 0.30 was used here. A chart of forest area against threshold supports the choice.</li>
+      <li><strong>Change detection:</strong> pixels that were forest in 2020 and not forest in 2023. Only pixels where tree probability dropped by more than 0.2 are kept, which filters out noise.</li>
+      <li><strong>Baseline mask:</strong> loss is limited to areas classed as forest in the JRC 2020 baseline, so it represents deforestation since 2020.</li>
+      <li><strong>Verification:</strong> before and after Sentinel-2 SR composites, cloud-masked with <strong>Cloud Score+</strong> (cs ≥ 0.5), for visual checks of the detected loss.</li>
+    </ul>
+    <figure>
+      <img src="img/workflow.svg" alt="Workflow diagram: Dynamic World composites, threshold calibration against JRC, change detection and forest-loss map">
+      <figcaption>Workflow of the deforestation monitoring model.</figcaption>
+    </figure>
+
+    <p><strong>Outputs</strong><br>
+      The script produces a forest-area calibration chart and map layers in the Earth Engine Code Editor:
+      Sentinel-2 before and after composites, JRC forest cover 2020, all significant forest loss, and forest
+      loss within the JRC baseline. Swapping the region and years in the script reproduces the analysis
+      anywhere.</p>
+
+    <p><strong>Conclusion</strong><br>
+      Calibrating Dynamic World against an independent forest baseline gives a simple, transparent and
+      repeatable deforestation monitor for data-scarce regions. It suits forest-loss screening, supply-chain
+      due diligence and carbon-project monitoring.</p>
+
+    <p class="subtitle">Method adapted from the Spatial Thoughts tutorial "Monitoring Deforestation using Dynamic World".</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Segoe UI, Tahoma, Geneva, Verdana, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Deforestation monitoring workflow with Dynamic World</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#404d73"/>
+    </marker>
+    <style>
+      .box{stroke:#404d73;stroke-width:1.5;rx:8}
+      .h{font-size:15px;font-weight:700;fill:#22304f}
+      .s{font-size:12.5px;fill:#333}
+      .ln{stroke:#404d73;stroke-width:1.8;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+
+  <!-- inputs -->
+  <rect class="box" x="20" y="30" width="200" height="74" fill="#e3f1e3"/>
+  <text class="h" x="120" y="58" text-anchor="middle">Dynamic World 2020</text>
+  <text class="s" x="120" y="80" text-anchor="middle">mean 'trees' probability</text>
+
+  <rect class="box" x="20" y="130" width="200" height="74" fill="#e3f1e3"/>
+  <text class="h" x="120" y="158" text-anchor="middle">Dynamic World 2023</text>
+  <text class="s" x="120" y="180" text-anchor="middle">mean 'trees' probability</text>
+
+  <rect class="box" x="20" y="250" width="200" height="74" fill="#f1ece0"/>
+  <text class="h" x="120" y="278" text-anchor="middle">JRC Forest Cover 2020</text>
+  <text class="s" x="120" y="300" text-anchor="middle">EC baseline (GFC2020)</text>
+
+  <!-- threshold calibration -->
+  <rect class="box" x="280" y="250" width="210" height="96" fill="#dee8ed"/>
+  <text class="h" x="385" y="276" text-anchor="middle">Threshold calibration</text>
+  <text class="s" x="385" y="298" text-anchor="middle">test 0.15 – 0.55; pick the value</text>
+  <text class="s" x="385" y="316" text-anchor="middle">whose forest area best matches</text>
+  <text class="s" x="385" y="334" text-anchor="middle">JRC (chosen: 0.30)</text>
+
+  <!-- change detection -->
+  <rect class="box" x="280" y="70" width="210" height="112" fill="#dee8ed"/>
+  <text class="h" x="385" y="96" text-anchor="middle">Change detection</text>
+  <text class="s" x="385" y="118" text-anchor="middle">forest in 2020 AND not in 2023</text>
+  <text class="s" x="385" y="138" text-anchor="middle">keep pixels where tree</text>
+  <text class="s" x="385" y="156" text-anchor="middle">probability fell by &gt; 0.2</text>
+  <text class="s" x="385" y="174" text-anchor="middle">(noise filter)</text>
+
+  <!-- output -->
+  <rect class="box" x="550" y="110" width="190" height="96" fill="#fde2e2"/>
+  <text class="h" x="645" y="138" text-anchor="middle">Forest loss map</text>
+  <text class="s" x="645" y="160" text-anchor="middle">loss inside the JRC 2020</text>
+  <text class="s" x="645" y="178" text-anchor="middle">forest baseline only</text>
+
+  <rect class="box" x="550" y="250" width="190" height="74" fill="#f4f4f4"/>
+  <text class="h" x="645" y="278" text-anchor="middle">Verification</text>
+  <text class="s" x="645" y="300" text-anchor="middle">Sentinel-2 + Cloud Score+</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M220,67 C250,67 250,110 278,110"/>
+  <path class="ln" d="M220,167 C250,167 250,145 278,145"/>
+  <path class="ln" d="M220,287 L278,293"/>
+  <path class="ln" d="M220,88 L250,88 L250,228 L330,228 L330,248"/>
+  <path class="ln" d="M385,250 L385,184"/>
+  <path class="ln" d="M490,126 L548,148"/>
+  <path class="ln" d="M220,312 L250,312 L250,370 L520,370 L520,190 L548,190"/>
+  <path class="ln" d="M645,250 L645,208"/>
+
+  <text class="s" x="380" y="400" text-anchor="middle" fill="#666">Southern South Sudan (Equatoria) · baseline 2020 vs 2023 · Google Earth Engine</text>
+</svg>
