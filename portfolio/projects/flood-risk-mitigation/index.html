@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flood Risk Assessment &amp; Mitigation – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Flood Risk Assessment &amp; Mitigation Planning for the Sudd Wetland</h2>
+    <p class="subtitle">PhD dissertation, Chapters 6–7 · Sentinel-1 SAR, XGBoost, spatial statistics · manuscript in preparation</p>
+
+    <div class="key-results">
+      <strong>Key results</strong>
+      <ul>
+        <li>XGBoost flood-susceptibility model reached <strong>ROC-AUC 0.905</strong> (accuracy 83%), against 0.769 for a neural network, under spatial/event-grouped cross-validation.</li>
+        <li>Composite risk = susceptibility × historical severity × exposure × vulnerability, tested with Monte Carlo weight sensitivity.</li>
+        <li>Getis–Ord Gi* and Local Moran's I hotspots were checked against withheld 2025 floods and turned into a five-level early-warning and mitigation framework.</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Flooding in the Sudd has two sides. Seasonal inundation sustains the wetland's ecology and the
+      livelihoods of pastoral and fishing communities. The recent prolonged floods (2019–2024), however,
+      displaced hundreds of thousands of people and damaged infrastructure. Ground observations are scarce
+      and the lake–river–wetland system has long memory, so standard flood-risk tools perform poorly here.
+      This project builds a spatially explicit, satellite-driven assessment of flood hazard, exposure,
+      vulnerability and risk, and uses it to design targeted mitigation actions.</p>
+
+    <p><strong>Study Area</strong><br>
+      The Sudd wetland on the White Nile in South Sudan covers parts of Jonglei, Unity and Lakes states.
+      All layers were reprojected to UTM Zone 36N (EPSG:32636), clipped to the basin and aligned to a
+      common DEM-based grid of about 1 km analysis cells.</p>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Flood labels:</strong> flood and non-flood points from Sentinel-1 SAR imagery, 2018–2025.</li>
+      <li><strong>Predictors:</strong> 13 topographic, hydrological, environmental and land-cover variables, screened for multicollinearity.</li>
+      <li><strong>Susceptibility models:</strong> XGBoost and an artificial neural network, trained with a 30% spatial/event-held-out test set and five-fold grouped cross-validation. Within-model and between-model uncertainty were mapped across the basin.</li>
+      <li><strong>Risk index:</strong> susceptibility combined with historical flood severity, exposure (people, infrastructure, livelihoods and assets in flood-prone locations) and vulnerability. Risk classes use distribution-based thresholds, and robustness was tested with Monte Carlo perturbation of the weights.</li>
+      <li><strong>Hotspots:</strong> Getis–Ord Gi* and Local Moran's I identify statistically significant risk clusters, which were validated against withheld 2025 flood events and prioritised for action.</li>
+    </ul>
+    <figure class="narrow">
+      <img src="img/framework.jpg" alt="Flood risk assessment methodological framework">
+      <figcaption>Flood risk assessment methodological framework.</figcaption>
+    </figure>
+
+    <p><strong>Results</strong><br>
+      Modelled susceptibility is highest along the main Nile channel corridor and the connected floodplains.
+      High composite risk concentrates around Rubkona in the northwest, through the central corridor
+      (Panyijiar, Ayod, Duk) and toward Twic East and Bor. The confirmed hotspots form spatially connected
+      clusters around Rubkona, Pariang and Panyikang, which matches the connectivity of the lake–river–wetland
+      system described in the <a href="../flood-propagation/index.html">flood-propagation study</a>.</p>
+    <div class="fig-row">
+      <figure>
+        <img src="img/susceptibility.jpg" alt="Flood susceptibility map of the Sudd">
+        <figcaption>Flood susceptibility map (XGBoost).</figcaption>
+      </figure>
+      <figure>
+        <img src="img/risk_surface.jpg" alt="Sudd flood-risk surface">
+        <figcaption>Sudd flood-risk surface (1,081 m analysis cells).</figcaption>
+      </figure>
+    </div>
+    <figure class="narrow">
+      <img src="img/hotspots.jpg" alt="Confirmed flood risk hotspots">
+      <figcaption>Confirmed flood-risk hotspots (Getis–Ord Gi* / Local Moran's I).</figcaption>
+    </figure>
+
+    <p><strong>Mitigation Strategies &amp; Priority Actions</strong><br>
+      The results support management that varies by location: the intensity and type of intervention
+      follow the risk level and hotspot status of each area. The framework combines ecosystem-based adaptation
+      that keeps the wetland's natural flood functions, a flood early-warning system that uses the long lead
+      times from Lake Victoria, community preparedness, and targeted protection of critical assets in the
+      highest-priority hotspots.</p>
+    <figure class="narrow">
+      <img src="img/mitigation.jpg" alt="Mitigation strategies and priority actions">
+      <figcaption>Mitigation strategies and priority actions.</figcaption>
+    </figure>
+
+    <p><strong>Conclusion</strong><br>
+      Satellite-derived flood labels, interpretable machine learning and spatial statistics can produce a
+      defensible flood-risk map in a data-scarce basin. Linking risk tiers to early-warning levels gives
+      national and county authorities a practical basis for deciding where to act first.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>

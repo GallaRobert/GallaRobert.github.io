@@ -30,13 +30,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build site
+      - name: Build notes site (into _site/notes)
         run: mkdocs build
+
+      - name: Add portfolio at site root
+        run: cp -r portfolio/. _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build

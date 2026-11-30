@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flood Propagation: Lake Victoria to the Sudd – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Flood Propagation and Inundation Responses Across the Sudd Wetland</h2>
+    <p class="subtitle">PhD dissertation, Chapter 4 · Published in <em>Water</em> 18(12), 1477 (2026) ·
+      <a href="https://doi.org/10.3390/w18121477" target="_blank" rel="noopener">doi:10.3390/w18121477</a></p>
+
+    <div class="key-results">
+      <strong>Key results</strong>
+      <ul>
+        <li>Mean propagation lag from Lake Victoria to the Nile at KM4916 (near Mangalla): <strong>106 days</strong> in the wet season (95% CI 60–150) and <strong>134 days</strong> in the dry season (95% CI 75–195).</li>
+        <li>From KM4916 into the floodplains the wet-season lags are 18–26 days (shortest at Panyijiar, longest at Guit). In the dry season they grow to 28–41 days.</li>
+        <li>Estimated flood arrival windows in 2024 matched independently reported displacement events within a few days.</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Lake Victoria's large storage buffers rainfall and delays outflow peaks, so floods in the Sudd do
+      not follow local rainfall and rainfall-based early warning falls short. Earlier studies described the
+      lake's water balance and the wetland's storage, but nobody had quantified the basin-scale lag between
+      the lake and the Sudd. This study (i) estimates that lag, (ii) describes how flood transmission inside
+      the wetland changes by season, and (iii) links upstream lake-level variability to downstream inundation.</p>
+
+    <p><strong>Study Area</strong><br>
+      The study runs from Lake Victoria along the White Nile to the Mangalla station (altimetry virtual
+      station KM4916) and into four Sudd counties: Panyijiar and Guit on the western bank, and Ayod and
+      Fangak on the eastern bank.</p>
+    <figure class="narrow">
+      <img src="img/s1_inundation_2024.jpg" alt="Sentinel-1 SAR inundation extent at peak flooding, 2024">
+      <figcaption>Sentinel-1 SAR-derived inundation extent during peak flooding in the Sudd, 2024, with the four study counties.</figcaption>
+    </figure>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Satellite radar altimetry</strong> for Lake Victoria levels and Nile river stage (Hydroweb, G-REALM).</li>
+      <li><strong>CYGNSS v3.2 watermask</strong> (L-band GNSS-reflectometry) for daily inundated area in each county.</li>
+      <li><strong>CHIRPS</strong> rainfall for each county, to separate local and upstream drivers.</li>
+      <li><strong>Moving-block bootstrap (MBB) cross-correlation</strong> to estimate seasonal lags with confidence intervals, paired with <strong>Gaussian-process (GP) smoothing</strong> as an independent estimate.</li>
+    </ul>
+
+    <p><strong>Results</strong><br>
+      The bootstrap gave mean Lake Victoria → KM4916 lags of 106 days (wet) and 134 days (dry). GP
+      smoothing gave shorter lags (81 and 99 days) because regularisation sharpens the correlation peaks.
+      Inside the wetland, upstream areas respond earlier than downstream areas, and the eastern and western
+      banks respond differently. In 2024 Lake Victoria peaked at 1,137.06 m on 30 April. The rise propagated
+      to KM4916 and then into the floodplains, and Ayod reached a maximum inundation of 5,580 km² on 11 November.</p>
+    <figure>
+      <img src="img/lag_lv_km4916.jpg" alt="Seasonal lag estimation between Lake Victoria and KM4916">
+      <figcaption>Seasonal lag estimation between Lake Victoria and KM4916. Top: correlograms with MBB-mean and GP lag estimates. Bottom: MBB lag distributions with mean and 95% CI.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/propagation_lv_km4916.jpg" alt="Flood propagation from Lake Victoria to KM4916, March–April 2024">
+      <figcaption>Flood propagation from Lake Victoria (green peaks) to KM4916 (pink) during the March–April 2024 rise. The orange symbol marks the MBB-estimated peak.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/propagation_ayod.jpg" alt="Flood propagation from KM4916 to Ayod">
+      <figcaption>Flood propagation from KM4916 to the Ayod floodplain (red: surface water area).</figcaption>
+    </figure>
+
+    <p><strong>Discussion &amp; Conclusion</strong><br>
+      Lake Victoria's water level is a useful leading indicator of downstream flooding in the Nile–Sudd
+      system. The months of lead time are an operational window for anticipatory action: early-warning
+      dissemination, pre-positioning humanitarian aid, and adjusting farming and grazing ahead of inundation.
+      The estimates still carry uncertainty from CYGNSS resolution, the mixing of local and upstream signals,
+      and the lack of in-situ gauges, so the match with 2024 events is encouraging evidence rather than full
+      predictive validation. The lag signal is used directly in the
+      <a href="../discharge-forecasting/index.html">discharge forecasting model</a>.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>

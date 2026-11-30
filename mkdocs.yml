@@ -1,10 +1,11 @@
-site_name: Your Notes
-site_url: https://YOUR_USERNAME.github.io/YOUR_REPO/
-repo_url: https://github.com/YOUR_USERNAME/YOUR_REPO
-repo_name: YOUR_USERNAME/YOUR_REPO
+site_name: Galla Robert Notes
+site_url: https://gallarobert.github.io/notes/
+repo_url: https://github.com/GallaRobert/GallaRobert.github.io
+repo_name: GallaRobert/GallaRobert.github.io
 edit_uri: edit/main/notes/
 
 docs_dir: notes
+site_dir: _site/notes
 
 theme:
   name: material
@@ -73,3 +74,4 @@ nav:
     - Remote Sensing: Remote_Sensing.md
     - Cartography: Cartography.md
     - Changelog: log.md
+  - Portfolio: https://gallarobert.github.io/

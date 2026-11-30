@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep-Learning Discharge Forecasting at Mangalla – Robert Galla</title>
+  <link rel="stylesheet" href="../../portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="../../index.html#about">Robert Galla</a></h1>
+    <nav>
+      <ul>
+        <li><a href="../../index.html#about">About Me</a></li>
+        <li><a href="../../index.html#projects" class="active">Projects</a></li>
+        <li><a href="../../index.html#experience">Experience</a></li>
+        <li><a href="../../index.html#education">Education</a></li>
+        <li><a href="../../index.html#skills">Skills</a></li>
+        <li><a href="../../index.html#cv">CV</a></li>
+        <li><a href="../../notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>Lake Victoria Propagation Signals for LSTM–Attention Discharge Forecasting</h2>
+    <p class="subtitle">PhD dissertation, Chapter 5 · TensorFlow/Keras · manuscript in preparation</p>
+
+    <div class="key-results">
+      <strong>Key results</strong>
+      <ul>
+        <li>Adding the altimetry-derived Lake Victoria propagation signal raised test <strong>NSE from 0.39 to 0.70</strong> (KGE 0.74, R² 0.70) for 7-day-ahead discharge at Mangalla.</li>
+        <li>Of the lag windows tested, the 90–135-day lagged lake-level feature (LWL_90–135) was the most informative.</li>
+      </ul>
+    </div>
+
+    <p><strong>Overview</strong><br>
+      Mangalla station on the White Nile measures the inflow that feeds the Sudd wetland. Discharge there
+      reflects both local hydroclimate and the delayed arrival of Lake Victoria's outflow signal, which the
+      <a href="../flood-propagation/index.html">propagation study</a> estimated at about 106–134 days.
+      This project tests whether that signal adds real predictive value to a deep-learning discharge model.</p>
+
+    <p><strong>Data &amp; Methods</strong></p>
+    <ul>
+      <li><strong>Two-stage framework:</strong> an explanatory model to interpret the drivers of discharge, then a forecasting model tuned for predictive skill.</li>
+      <li><strong>Baseline model:</strong> hydroclimatic predictors only. These are PET anomalies, the Dipole Mode Index, Niño 3.4 anomalies, smoothed GRACE terrestrial water storage, and rainfall-memory indicators (30-day rolling mean and an aggregated antecedent-rainfall index).</li>
+      <li><strong>Enhanced model:</strong> the same predictors plus the lagged Lake Victoria water-level features (LWL_90–135 wet season, LWL_120–165 dry season) and lagged Mangalla discharge to capture river-flow memory.</li>
+      <li><strong>Pipeline:</strong> VIF multicollinearity screening (VIF &lt; 10), chronological 80/20 train–test split with scaling fitted on training data only, 60-day lookback sequences, an LSTM–Attention network trained with Adam and early stopping.</li>
+      <li><strong>Evaluation:</strong> RMSE, MAE, R², NSE, KGE; permutation feature importance; residual diagnostics.</li>
+    </ul>
+
+    <p><strong>Results</strong><br>
+      The Baseline model (NSE 0.39) followed the seasonal cycle but underestimated major peaks and flattened
+      the extremes. Its residuals varied strongly over time and grew during high flows. The Enhanced model
+      tracked both the timing and the size of peaks and recessions much more closely, and its residuals were
+      narrower and more symmetric. In the permutation importance ranking, LWL_90–135 was among the most
+      influential predictors, alongside river-flow memory and PET.</p>
+    <figure>
+      <img src="img/baseline_forecast.jpg" alt="Baseline model forecast vs observed discharge at Mangalla">
+      <figcaption>Baseline model: Mangalla discharge forecast vs observed.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/enhanced_forecast.jpg" alt="Enhanced model forecast vs observed discharge at Mangalla">
+      <figcaption>Enhanced model with the Lake Victoria propagation signal: test NSE = 0.695, KGE = 0.741.</figcaption>
+    </figure>
+    <div class="fig-row">
+      <figure>
+        <img src="img/feature_importance.jpg" alt="Feature importance of the enhanced model">
+        <figcaption>Permutation feature importance, Enhanced model.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/performance_table.jpg" alt="Model performance comparison table">
+        <figcaption>Model performance: Baseline vs Enhanced.</figcaption>
+      </figure>
+    </div>
+
+    <p><strong>Conclusion</strong><br>
+      Lagged upstream lake-level signals make discharge forecasts on the White Nile much more accurate.
+      Better forecasts at Mangalla support flood preparedness, reservoir and navigation planning, and
+      humanitarian response along the White Nile corridor, and give more reliable inflow estimates for
+      predicting Sudd inundation. Next steps are to validate the indicators at more gauging stations and to
+      combine physical hydrological routing with machine learning.</p>
+
+    <a class="back-link" href="../../index.html#projects">&larr; Back to Projects</a>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+</body>
+</html>

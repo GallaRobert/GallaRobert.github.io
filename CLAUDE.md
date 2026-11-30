@@ -39,7 +39,7 @@ When the user adds a new note to `raw/` and asks you to ingest it
 
 ## Update the Website
 
-This vault is published as a MkDocs site on GitHub Pages. After ingesting new notes:
+This vault is published as a MkDocs site on GitHub Pages at `/notes/`. The portfolio homepage at `/` is plain HTML in `portfolio/` and is not touched by note ingestion. After ingesting new notes:
 
 * Update the "Latest Finds" section in `notes/index.md` with the 3 most recently added notes, each from a different topic page.
 * Commit and push the changes to GitHub (`git add`, `git commit`, `git push`) so the site's GitHub Actions workflow rebuilds and redeploys automatically. `processed/` stays gitignored and is never pushed.

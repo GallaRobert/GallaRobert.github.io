@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robert Galla – Geospatial Portfolio</title>
+  <meta name="description" content="Robert Galla – satellite data analysis engineer. SAR, machine learning and flood hydrology of the Sudd wetland, South Sudan.">
+  <link rel="stylesheet" href="portfoliostyle.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1><a href="#about">Robert Galla</a>
+      <span class="tagline">Satellite Data Analysis Engineer · SAR · Machine Learning · Flood Hydrology</span></h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="notes/">Notes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="divider-strip" aria-hidden="true">
+      <img src="projects/flood-propagation/img/s1_inundation_2024.jpg" alt="">
+      <img src="projects/flood-risk-mitigation/img/risk_surface.jpg" alt="">
+      <img src="projects/jonglei-canal/img/max_extent_2020.jpg" alt="">
+      <img src="projects/hydroclimatic-trends/img/ita_slope_jonglei.jpg" alt="">
+    </div>
+    <h2>About Me</h2>
+    <img src="assets/images/profile.png" alt="Portrait of Robert Galla" class="profile-pic">
+    <p class="greeting">Hello! I'm Robert Galla, a remote sensing engineer and hydrologist.</p>
+    <p>I am a PhD candidate in Environmental and Social System Science (Engineering) at the
+      <strong>University of Yamanashi, Japan</strong> (expected March 2027). My research studies flood
+      dynamics and hydrological connectivity of the <strong>Sudd wetland</strong> in South Sudan, one of
+      the largest tropical wetlands in the world, using satellite radar altimetry, GNSS-reflectometry
+      (CYGNSS), Sentinel-1 SAR, MODIS and machine learning.</p>
+    <p>Before coming to Japan I spent more than 15 years working on geospatial and water resources
+      in South Sudan, with the <strong>Food and Agriculture Organization of the UN (FAO)</strong> and the
+      <strong>Ministry of Water Resources and Irrigation</strong>. I build Python machine-learning
+      pipelines on multi-temporal SAR and optical imagery (Sentinel-1/2, Landsat, MODIS) for land-cover,
+      flood and wetland mapping, and I validate them with spatial cross-validation. I want to turn
+      satellite analytics into operational products for flood early warning and for forest, agricultural
+      and blue-carbon monitoring.</p>
+    <p>I have four peer-reviewed journal papers (2024–2026, including <em>IEEE JSTARS</em> and <em>Water</em>).
+      I also keep a public set of <a href="notes/">notes</a> on remote sensing, GeoAI and data tools.</p>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <p>These projects come from my doctoral research on the Sudd wetland. Each one is a chapter of
+      the dissertation, and several are published or in preparation.</p>
+    <div class="projects-grid">
+
+      <a class="project-item" href="projects/flood-risk-mitigation/index.html">
+        <img src="projects/flood-risk-mitigation/img/risk_surface.jpg" alt="Sudd flood-risk surface map">
+        <h3>Flood Risk Assessment &amp; Mitigation</h3>
+        <p>Composite hazard–exposure–vulnerability flood-risk index, XGBoost susceptibility (ROC-AUC 0.905) and hotspot-based priority actions.</p>
+        <span class="tag">Dissertation Ch. 6–7</span>
+      </a>
+
+      <a class="project-item" href="projects/flood-propagation/index.html">
+        <img src="projects/flood-propagation/img/s1_inundation_2024.jpg" alt="Sentinel-1 inundation extent, Sudd 2024">
+        <h3>Flood Propagation: Lake Victoria → Sudd</h3>
+        <p>Satellite altimetry and CYGNSS show flood waves reaching the Nile 106–134 days after Lake Victoria rises.</p>
+        <span class="tag">Dissertation Ch. 4 · Water (2026)</span>
+      </a>
+
+      <a class="project-item" href="projects/discharge-forecasting/index.html">
+        <img src="projects/discharge-forecasting/img/enhanced_forecast.jpg" alt="LSTM-Attention discharge forecast vs observed">
+        <h3>Deep-Learning Discharge Forecasting</h3>
+        <p>An LSTM–Attention model at Mangalla. Adding the Lake Victoria propagation signal raised test NSE from 0.39 to 0.70.</p>
+        <span class="tag">Dissertation Ch. 5</span>
+      </a>
+
+      <a class="project-item" href="projects/hydroclimatic-trends/index.html">
+        <img src="projects/hydroclimatic-trends/img/ita_slope_jonglei.jpg" alt="Spatial ITA slope maps, Jonglei State">
+        <h3>Hydroclimatic Trend Analysis</h3>
+        <p>Innovative Trend Analysis of 40+ years of CHIRPS rainfall, river flow and lake levels. Rising lake levels, not local rain, drive the floods.</p>
+        <span class="tag">Dissertation Ch. 3 · Water (2025)</span>
+      </a>
+
+      <a class="project-item" href="projects/jonglei-canal/index.html">
+        <img src="projects/jonglei-canal/img/max_extent_2020.jpg" alt="Maximum Sudd water surface, October 2020">
+        <h3>Jonglei Canal Impact on the Sudd</h3>
+        <p>MODIS mNDWI time series (2008–2021) of the Sudd water surface and the area and evaporation losses that the canal diversion would cause.</p>
+        <span class="tag">Dissertation Ch. 6.1 · Journal of JSCE (2024)</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Regional Hydrological Expert</strong><span class="dates">Apr 2026 – Sep 2026</span></div>
+      <div class="org">VICMED Phase II, African Development Bank / Ministry of Transport, Egypt (remote)</div>
+      <ul>
+        <li>Advised on hydrological conditions and environmental risks for a multinational Nile navigation programme.</li>
+        <li>Reviewed hydrological, environmental and technical studies and datasets for quality and consistency, and evaluated consultants' technical proposals.</li>
+        <li>Gave technical guidance to teams across hydrology, GIS and environmental assessment, and supported regional capacity building in the Nile Basin.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst</strong><span class="dates">Oct 2024 – Apr 2025</span></div>
+      <div class="org">Creattura Co., Ltd., Tokyo, Japan (part-time, alongside PhD)</div>
+      <ul>
+        <li>Analysed geospatial, satellite and IoT data for client maps, reports and presentations.</li>
+        <li>Researched remote-sensing applications for carbon-credit project methodologies.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst Intern</strong><span class="dates">Feb 2023 – Aug 2023</span></div>
+      <div class="org">Sanyu Consultant International, Tokyo, Japan</div>
+      <ul>
+        <li>Developed drone-based methods to map directly sown rice paddies and streamline yield surveys. Produced orthophotos, vegetation health indices, 3D models and point clouds.</li>
+        <li>Wrote a QGIS manual for computing NDVI on a 0.5 m × 0.5 m grid over irrigated rice plots.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst &amp; Water Resources Expert</strong><span class="dates">Nov 2020 – Mar 2022</span></div>
+      <div class="org">Food and Agriculture Organization of the UN (FAO), Juba, South Sudan</div>
+      <ul>
+        <li>Led GIS and remote-sensing-based water demand and resource assessments for water planning.</li>
+        <li>Led planning, design and costing of three multipurpose water infrastructure investments (USD 6 million) with World Vision, IOM, UNMISS and the UN Multi-Partner Trust Fund.</li>
+        <li>Evaluated surface water and groundwater for allocation, drought and infrastructure planning.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst &amp; Hydrologist (2016 – 2020); Inspector for Hydrology (2006 – 2012)</strong><span class="dates">2006 – 2020</span></div>
+      <div class="org">Ministry of Water Resources and Irrigation, Government of South Sudan, Juba</div>
+      <ul>
+        <li>Represented South Sudan on the Technical Advisory Committee of ENTRO (Eastern Nile Technical Regional Office) for eight years. Also served on the TAC of the Baro-Akobo-Sobat Multipurpose Development Project.</li>
+        <li>GIS, remote sensing and hydrology expert on the South Sudan Irrigation Development Master Plan. Built the project geodatabase, produced land use/land cover maps, and identified irrigation areas and dam sites.</li>
+        <li>Helped validate the national land cover map and managed hydrological datasets for flood assessments.</li>
+        <li>Trained and supervised junior staff in GIS, remote sensing and hydrological assessment.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst &amp; Hydrologist</strong><span class="dates">Apr 2014 – Jul 2016</span></div>
+      <div class="org">FAO, South Sudan</div>
+      <ul>
+        <li>Sited water facilities using spatial analysis and field data, and produced water resource potential maps.</li>
+        <li>Analysed rainfall, hydrology, soils and geology, and mapped flow paths and storage areas.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>Geospatial Analyst</strong><span class="dates">Mar 2012 – Apr 2013</span></div>
+      <div class="org">FAO, South Sudan</div>
+      <ul>
+        <li>Produced water resource potential and land productivity maps from spatial and field survey data.</li>
+      </ul>
+    </div>
+
+    <h3>Peer-Reviewed Publications</h3>
+    <ol class="pubs">
+      <li><strong>Galla, R.</strong>, Ishidaira, H., Magome, J., &amp; Souma, K. (2026). Flood propagation and inundation responses across the Sudd wetland. <em>Water</em>, 18(12), 1477. <a href="https://doi.org/10.3390/w18121477" target="_blank" rel="noopener">doi:10.3390/w18121477</a></li>
+      <li>Declaro, A., Xiao, J., <strong>Galla, R.</strong> &amp; Kanae, S. (2026). Data-driven assessment of climate and topographic integration with satellite imagery for improved surface water detection under agricultural vegetation. <em>IEEE JSTARS</em>, 19, 20332–20349. <a href="https://doi.org/10.1109/JSTARS.2026.3699594" target="_blank" rel="noopener">doi:10.1109/JSTARS.2026.3699594</a></li>
+      <li><strong>Galla, R.</strong>, Ishidaira, H., Magome, J., &amp; Souma, K. (2025). Long-term innovative trend analysis of hydro-climatic data of the Sudd region of South Sudan. <em>Water</em>, 17(13), 1961. <a href="https://doi.org/10.3390/w17131961" target="_blank" rel="noopener">doi:10.3390/w17131961</a></li>
+      <li><strong>Galla, R.</strong>, Ishidaira, H., Magome, J., &amp; Souma, K. (2024). Impact of the Jonglei Canal diversion on water surface area and evapotranspiration over the Sudd wetland, South Sudan. <em>Journal of JSCE</em>, 12(2), 24-27009. <a href="https://doi.org/10.2208/journalofjsce.24-27009" target="_blank" rel="noopener">doi:10.2208/journalofjsce.24-27009</a></li>
+    </ol>
+
+    <h3>Conference Presentations</h3>
+    <figure class="side-photo">
+      <img src="assets/images/about.jpg" alt="Robert Galla at the 9th GEWEX Open Science Conference, Sapporo 2024">
+      <figcaption>9th GEWEX Open Science Conference, Sapporo 2024</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Poster:</strong> Long-term innovative trend analysis of hydro-climatic data of the Sudd region of South Sudan. 9th GEWEX (Global Energy and Water Exchanges) Open Science Conference, Sapporo, Japan, 2024.</li>
+      <li><strong>Oral:</strong> Impact of the Jonglei Canal diversion on water surface area and evapotranspiration over the Sudd wetland, South Sudan. Japan Society of Civil Engineers (JSCE), 32nd Global Environment Symposium, 2024.</li>
+      <li><strong>Attended:</strong> 38th Asian Conference on Remote Sensing (ACRS), New Delhi, India, 2017.</li>
+    </ul>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="entry">
+      <div class="entry-head"><strong>University of Yamanashi, Japan</strong><span class="dates">Apr 2024 – Mar 2027 (expected)</span></div>
+      <div class="org">PhD, Environmental and Social System Science (Engineering)</div>
+      <ul>
+        <li>Dissertation: <em>Assessment of flood dynamics and hydrological connectivity of the Sudd wetland.</em></li>
+        <li>Covers hydroclimatic trend analysis, flood-wave propagation from satellite altimetry, LSTM–Attention discharge forecasting, and SAR-based flood-risk assessment with a mitigation framework (see <a href="#projects">Projects</a>).</li>
+        <li>University of Yamanashi doctoral scholarship.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>University of Yamanashi, Japan</strong><span class="dates">Apr 2022 – Mar 2024</span></div>
+      <div class="org">MSc, Engineering, River Basin Environmental Science</div>
+      <ul>
+        <li>Thesis: <em>Evaluation of the Jonglei Diversion Canal's impact on the surface water area of the Sudd wetland</em> (MODIS time series, 2008–2021; published in Journal of JSCE).</li>
+        <li>Process-based hydrological and hydraulic modelling with HEC-HMS and HEC-RAS, including calibration and sensitivity analysis.</li>
+        <li>JICA SDGs Global Leader Program scholar.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>University of Juba, South Sudan</strong><span class="dates">2012 – 2016</span></div>
+      <div class="org">BSc, Civil Engineering</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><strong>University of Juba, South Sudan</strong><span class="dates">2002 – 2006</span></div>
+      <div class="org">Diploma in Civil Engineering (3-year)</div>
+    </div>
+
+    <h3>Selected Professional Training</h3>
+    <ul>
+      <li>Agentic coding for geospatial analysis (2026)</li>
+      <li>Hydraulic modelling using HEC-HMS and HEC-RAS, Hatari Labs (2025)</li>
+      <li>Python for hydrology, Hatari Labs (2024)</li>
+      <li>Google Earth Engine for Water Resources Management, Spatial Thoughts (2024)</li>
+      <li>Irrigation &amp; Drainage based on IWRM, JICA Tsukuba International Centre, Japan (2018)</li>
+      <li>Hydrological Measurement &amp; Rating Curve Development, IGAD-HYCOS (2017)</li>
+      <li>Geoinformatics, Indian Institute of Remote Sensing (2017)</li>
+      <li>Geospatial Technologies for Flood &amp; Drought Management, UNITAR (2016)</li>
+      <li>Project Cycle Management, JICA (2012)</li>
+      <li>Diploma in Hydraulic Engineering for River Basins, Hydraulic Research Centre, Cairo (2008)</li>
+    </ul>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="skills-list">
+      <li><strong>SAR &amp; optical remote sensing:</strong> Sentinel-1 GRD (VV/VH backscatter, speckle filtering, pre/post-event change detection, Otsu thresholding), Sentinel-2, Landsat, MODIS (mNDWI water mapping), VIIRS; spectral indices (NDVI, NDWI, MNDWI); UAV imagery and point clouds; SNAP.</li>
+      <li><strong>Satellite hydrology:</strong> radar altimetry (Hydroweb, G-REALM virtual stations), CYGNSS GNSS-reflectometry watermask, GRACE terrestrial water storage, CHIRPS, TerraClimate and ERA5-Land climate data.</li>
+      <li><strong>Machine &amp; deep learning (Python):</strong> scikit-learn (random forest, SVM, gradient boosting), XGBoost with Optuna tuning and SHAP interpretation; TensorFlow/Keras (LSTM–Attention) and PyTorch (U-Net segmentation, Transformer time-series classification, PointNet); spatially blocked and event-grouped cross-validation; permutation feature importance; VIF screening.</li>
+      <li><strong>Statistics &amp; time-series analysis:</strong> Innovative Trend Analysis, Mann–Kendall, ETCCDI climate indices, moving-block bootstrap cross-correlation, Gaussian-process regression, Monte Carlo sensitivity analysis, spatial autocorrelation (Getis–Ord Gi*, Local Moran's I).</li>
+      <li><strong>Hydrological &amp; hydraulic modelling:</strong> SWAT, HEC-HMS, HEC-RAS; water-balance and flood-risk (hazard–exposure–vulnerability) assessment.</li>
+      <li><strong>Geospatial data processing:</strong> rasterio/rioxarray (GDAL), geopandas, shapely, xarray and dask; ArcGIS Pro, QGIS; multi-year satellite time series (MODIS 2008–2021, Sentinel-1 2018–2025).</li>
+      <li><strong>Cloud platforms:</strong> Google Earth Engine (Python API, geemap); Microsoft Planetary Computer STAC (pystac-client, stackstac).</li>
+      <li><strong>Deployment &amp; tooling:</strong> FastAPI model services, Docker, Streamlit/Folium dashboards, Git/GitHub, R.</li>
+      <li><strong>Languages:</strong> English (fluent, professional working language); Japanese (basic).</li>
+    </ul>
+  </section>
+
+  <!-- ================= CV ================= -->
+  <section id="cv">
+    <h2>CV</h2>
+    <p>Download my full CV here: <a href="assets/cv/Robert_Galla_CV.pdf" target="_blank" rel="noopener">Robert Galla – CV (PDF)</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <a href="mailto:robert.zakayo4@gmail.com">Email</a> |
+    <a href="https://github.com/GallaRobert" target="_blank" rel="noopener">GitHub</a> |
+    <a href="https://www.linkedin.com/in/robert-zakayo-7b2989138" target="_blank" rel="noopener">LinkedIn</a> |
+    <a href="notes/">Notes</a>
+  </p>
+  <p>&copy; 2026 Robert Galla. All rights reserved.</p>
+</footer>
+
+<script>
+  // Highlight the nav link of the section currently in view
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => s && observer.observe(s));
+</script>
+</body>
+</html>
