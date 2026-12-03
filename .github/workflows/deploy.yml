@@ -36,6 +36,9 @@ jobs:
       - name: Add portfolio at site root
         run: cp -r portfolio/. _site/
 
+      - name: Hide inactive project pages
+        run: rm -f _site/projects/flood-risk-mitigation/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

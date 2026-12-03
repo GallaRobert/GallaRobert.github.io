@@ -17,3 +17,7 @@ __pycache__/
 
 # Combined portfolio + notes build output
 _site/
+
+# Private files (CV shared on request only) — never published
+private/
+.github/workflows/docs/

@@ -176,6 +176,18 @@ li { margin-bottom: 6px; line-height: 1.5; }
 .project-item img.chart-thumb { object-fit: contain; }
 .project-item .card-link { color: var(--text); flex: 1; }
 .project-item .card-link:hover { text-decoration: none; }
+.project-item.inactive { opacity: 0.6; cursor: default; }
+.project-item.inactive:hover { transform: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); }
+.project-item.inactive img { filter: grayscale(60%); }
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .project-item .paper-link {
   margin-top: 10px;
   padding-top: 8px;
